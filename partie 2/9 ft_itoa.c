@@ -6,48 +6,83 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 12:22:16 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/09 15:23:38 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/10 12:29:19 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 
-int	ft_strlen(const char *str)
+int	ft_intlen(int n)
 {
 	int	i;
+	int	a;
+	int	b;
 
 	i = 0;
-	while (str[i])
+	while (n)
+	{
+		a = n % 10;
+		n = n / 10;
 		i++;
+	}
 	return (i);
+}
+
+char	*ft_print(int i, int b, int n, char *str)
+{
+	if (n == 0 || n < 0)
+	{
+		n = -n;
+		i++;
+		b++;
+	}
+	if (n == -2147483648)
+	{
+		str[0] = '-';
+		str[b++] = '2';
+		n = 147483648;
+	}
+	str[i--] = '\0';
+	while (i >= b)
+	{
+		str[i] = n % 10 + '0';
+		n = n / 10;
+		i--;
+	}
+	return (str);
 }
 
 char	*ft_itoa(int n)
 {
+	int		i;
+	int		b;
 	char	*str;
 
-	str = (char *) malloc( * sizeof(char));
+	i = ft_intlen(n);
+	b = 0;
+	if (n == 0)
+	{
+		str = (char *) malloc(2 * sizeof(char));
+		str[0] = 0;
+	}
+	else if (n < 0)
+	{
+		str = (char *) malloc((i + 2) * sizeof(char));
+		str[0] = '-';
+	}
+	else
+		str = (char *) malloc((i + 1) * sizeof(char));
 	if (!str)
 		return (0);
-	if (n < 0)
-		str = (char *) malloc((+ 2) * sizeof(char));
-	else
-		str = (char *) malloc((+ 1) * sizeof(char));
+	ft_print(i, b, n, str);
+	return (str);
 }
-void	ft_putnbr_fd(int n, int fd)
+/*
+#include <stdio.h>
+int main()
 {
-	int	a;
-	int	b;
-
-	a = n % 10;
-	b = n / 10;
-	if (b)
-		ft_putnbr_fd(b, fd);
-	if (n < 0)
-	{
-		if (!b)
-			ft_putchar('-');
-		a = -a;
-	}
-	ft_putchar((a + '0'), fd);
+	int n = -2147483648;
+	printf("before : %i\n", n);
+	printf("after ft_itoa : %s\n", ft_itoa(n));
 }
+*/
