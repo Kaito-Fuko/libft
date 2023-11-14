@@ -1,26 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memchr.c                                        :+:      :+:    :+:   */
+/*   ft_toupper.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/07 12:19:14 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 13:07:02 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/07 10:36:12 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 15:01:44 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	*ft_memchr(const void *s, int c, int n)
-{
-	char	c2;
+#include "libft.h"
 
-	c2 = c;
-	while (n > 0)
-	{
-		if (c2 == *(unsigned char *)s)
-			return ((unsigned char *)s);
-		s++;
-		n--;
-	}
-	return (0);
+int	ft_toupper(int c)
+{
+	if (c >= 'a' && c <= 'z')
+		c = c - ' ';
+	return (c);
 }

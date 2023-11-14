@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/10 13:31:19 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 12:19:58 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/14 16:13:55 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int				ft_isdigit(int c);
 int				ft_isprint(int c);
 char			*ft_itoa(int n);
 void			*ft_memchr(const void *s, int c, int n);
-int				ft_memcmp(const void *s1, const void *s2, int n);
+int				ft_memcmp(const void *s1, const void *s2, size_t n);
 void			*ft_memcpy(void *dest, const void *src, size_t n);
 void			*ft_memmove(void *dest, const void *src, int n);
 void			*ft_memset(void *s1, int c, int n);

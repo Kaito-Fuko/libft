@@ -1,45 +1,46 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   2 ft_strdup.c                                      :+:      :+:    :+:   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/08 10:22:02 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/08 11:46:45 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/07 17:33:34 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 18:44:10 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stdlib.h>
 
-char	*ft_strdup(const char *src)
+void	*ft_calloc(size_t nmemb, size_t size)
 {
-	int		i;
-	int		size;
-	char	*str;
+	size_t		i;
+	char		*str;
 
 	i = 0;
-	size = 0;
-	while (src[size])
-		size++;
-	str = (char *)malloc((size + 1) * sizeof(char));
+	if (size == 0 || nmemb == 0)
+	{
+		str = malloc(1);
+		str[0] = '\0';
+		return (str);
+	}
+	else if (size > 65535 || nmemb > 65535 || nmemb * size > 65535)
+		return (NULL);
+	else
+		str = malloc(nmemb * size);
 	if (!str)
 		return (0);
-	while (src[i])
+	while (size * nmemb > i)
 	{
-		str[i] = src[i];
+		str[i] = '\0';
 		i++;
 	}
-	str[i] = '\0';
-	return ((char *)str);
+	return (str);
 }
 /*
-#include <string.h>
-#include <stdio.h>
 int	main()
 {
-	char s[10] = "";
-	printf("before : %s\n", s);
-	printf("after strdup : %s\n", strdup(s));
-	printf("after ft_strdup : %s\n", ft_strdup(s));
+        void * d1 = ft_calloc(30, 1);
+        void * d2 = calloc(30, 1);
 }*/

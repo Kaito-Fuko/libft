@@ -6,9 +6,11 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 14:34:40 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/10 16:37:47 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/14 14:57:57 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 void	ft_bzero(void *s, int n)
 {

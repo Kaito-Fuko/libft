@@ -1,32 +1,48 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memcpy.c                                        :+:      :+:    :+:   */
+/*   ft_strrchr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/07 09:57:14 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 12:04:55 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/06 15:12:07 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 15:00:57 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+char	*ft_strrchr(const char *src, int c)
 {
-	while (n > 0)
+	int			i;
+	int			j;
+	char		c2;
+	const char	*dest;
+
+	i = 0;
+	j = 0;
+	c2 = c;
+	while (src[i])
 	{
-		*(char *)dest = *(char *)src;
-		dest++;
-		src++;
-		n--;
+		if (src[i] == c2)
+			j = i;
+		i++;
 	}
-	return (dest);
+	dest = &src[j];
+	if (c2 == 0)
+		return ((char *)&src[i]);
+	if (src[j] != c2)
+		return (0);
+	return ((char *)dest);
 }
 /*
 #include <string.h>
 #include <stdio.h>
-int main()
+int	main()
 {
-}
-*/
+	char s1a[] = "This is OK for now";
+	int s1b = 'z';
+	printf("%s\n", strrchr(s1a, s1b));
+	//printf("%s", ft_strrchr(s1a, s1b));
+	return(0);
+}*/

@@ -6,9 +6,11 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/08 11:01:36 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 18:52:01 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/14 16:06:33 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 void	*ft_memmove(void *dest, const void *src, int n)
 {
@@ -17,15 +19,14 @@ void	*ft_memmove(void *dest, const void *src, int n)
 	char		*s;
 
 	i = 0;
+	if (dest == NULL && src == NULL)
+		return (NULL);
 	d = (char *)dest;
 	s = (char *)src;
-	if ((d[i] - s[i]) >= 0)
+	if (d > s)
 	{
-		while (n > 0)
-		{
-			n--;
+		while (n-- > 0)
 			d[n] = s[n];
-		}
 	}
 	else
 	{

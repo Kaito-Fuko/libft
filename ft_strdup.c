@@ -1,37 +1,46 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   5  ft_strncmp.c                                    :+:      :+:    :+:   */
+/*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/06 15:41:02 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/06 17:16:38 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/08 10:22:02 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 14:59:50 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_strncmp(char *s1, char *s2, unsigned int n)
+#include "libft.h"
+#include <stdlib.h>
+
+char	*ft_strdup(const char *src)
 {
-	unsigned int	i;
-	unsigned int	diff;
+	int		i;
+	int		size;
+	char	*str;
 
 	i = 0;
-	if (n == 0)
+	size = 0;
+	while (src[size])
+		size++;
+	str = (char *)malloc((size + 1) * sizeof(char));
+	if (!str)
 		return (0);
-	while (i < n - 1 && (s1[i] && s2[i]) && (s1[i] == s2[i]))
+	while (src[i])
+	{
+		str[i] = src[i];
 		i++;
-	diff = s1[i] - s2[i];
-	return (diff);
+	}
+	str[i] = '\0';
+	return ((char *)str);
 }
 /*
 #include <string.h>
 #include <stdio.h>
-int main()
+int	main()
 {
-	char *s = "hello";
-	char *c = "hel";
-	unsigned int n = 42;
-	printf("%d\n", strncmp(s,c,n));
-	printf("%d", ft_strncmp(s,c,n));
-	return (0);
+	char s[10] = "";
+	printf("before : %s\n", s);
+	printf("after strdup : %s\n", strdup(s));
+	printf("after ft_strdup : %s\n", ft_strdup(s));
 }*/

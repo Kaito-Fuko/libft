@@ -6,13 +6,14 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 12:22:16 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 15:37:13 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/14 15:46:07 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stdlib.h>
 
-int	ft_intlen(int n)
+static int	ft_intlen(int n)
 {
 	int	i;
 
@@ -25,10 +26,14 @@ int	ft_intlen(int n)
 	return (i);
 }
 
-char	*ft_print(int i, int b, int n, char *str)
+static char	*ft_print(int i, int b, int n, char *str)
 {
 	if (n == 0 || n < 0)
 	{
+		if (n == 0)
+			str[0] = '0';
+		else
+			str[0] = '-';
 		n = -n;
 		i++;
 		b++;
@@ -58,28 +63,20 @@ char	*ft_itoa(int n)
 	i = ft_intlen(n);
 	b = 0;
 	if (n == 0)
-	{
 		str = (char *) malloc(2 * sizeof(char));
-		str[0] = '0';
-	}
 	else if (n < 0)
-	{
 		str = (char *) malloc((i + 2) * sizeof(char));
-		str[0] = '-';
-	}
 	else
 		str = (char *) malloc((i + 1) * sizeof(char));
-	ft_print(i, b, n, str);
 	if (!str)
 		return (0);
+	ft_print(i, b, n, str);
 	return (str);
 }
 /*
 #include <stdio.h>
 int main()
 {
-	int n = -2147483648;
-	printf("before : %i\n", n);
-	printf("after ft_itoa : %s\n", ft_itoa(n));
+	char *i1 = ft_itoa(-1234);
 }
 */

@@ -6,22 +6,26 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 12:21:57 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 14:52:10 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/14 16:52:57 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_memcmp(const void *s1, const void *s2, int n)
+#include "libft.h"
+
+int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
-	while (n > 0)
+	size_t			i;
+	unsigned char	*c1;
+	unsigned char	*c2;
+
+	i = 0;
+	c1 = (unsigned char *)s1;
+	c2 = (unsigned char *)s2;
+	while (n > i)
 	{
-		if (*(char *)s1 == *(char *)s2)
-		{
-			s1++;
-			s2++;
-		}
-		else
-			return (*(char *)s2 - *(char *)s1);
-		n--;
+		if (c1[i] != c2[i])
+			return (c1[i] - c2[i]);
+		i++;
 	}
 	return (0);
 }

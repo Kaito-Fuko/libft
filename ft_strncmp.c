@@ -1,46 +1,40 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strrchr.c                                       :+:      :+:    :+:   */
+/*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/06 15:12:07 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 13:30:57 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/06 15:41:02 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 15:09:22 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char	*ft_strrchr(const char *src, int c)
+#include "libft.h"
+
+int	ft_strncmp(char *s1, char *s2, unsigned int n)
 {
-	int			i;
-	int			j;
-	char		c2;
-	const char	*dest;
+	unsigned int	i;
+	unsigned int	diff;
 
 	i = 0;
-	j = 0;
-	c2 = c;
-	while (src[i])
-	{
-		if (src[i] == c2)
-			j = i;
-		i++;
-	}
-	dest = &src[j];
-	if (c2 == 0)
-		return ((char *)&src[i]);
-	if (src[j] != c2)
+	if (n == 0)
 		return (0);
-	return ((char *)dest);
+	while (i < n - 1 && ((unsigned char)s1[i] && (unsigned char)s2[i])
+		&& ((unsigned char)s1[i] == (unsigned char)s2[i]))
+		i++;
+	diff = (unsigned char)s1[i] - (unsigned char)s2[i];
+	return (diff);
 }
 /*
 #include <string.h>
 #include <stdio.h>
-int	main()
+int main()
 {
-	char s1a[] = "This is OK for now";
-	int s1b = 'z';
-	printf("%s\n", strrchr(s1a, s1b));
-	//printf("%s", ft_strrchr(s1a, s1b));
-	return(0);
+	char *s = "hello";
+	char *c = "hel";
+	unsigned int n = 42;
+	printf("%d\n", strncmp(s,c,n));
+	printf("%d", ft_strncmp(s,c,n));
+	return (0);
 }*/

@@ -1,38 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strchr.c                                        :+:      :+:    :+:   */
+/*   ft_memset.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/06 14:22:25 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 18:50:57 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/07 13:52:56 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 16:59:43 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char	*ft_strchr(const char *src, int c)
+#include "libft.h"
+
+void	*ft_memset(void *s1, int c, int n)
 {
-	int			i;
-	char		c2;
-	const char	*dest;
+	int		i;
+	char	c2;
+	char	*s2;
 
 	i = 0;
 	c2 = c;
-	while (src[i] != c2 && src[i])
-		i++;
-	if (src[i] != c2)
-		return (0);
-	dest = &src[i];
-	return ((char *)dest);
+	s2 = (char *)s1;
+	while (n > 0)
+	{
+		s2[i++] = c2;
+		n--;
+	}
+	return (s1);
 }
 /*
-#include <string.h>
-#include <stdio.h>
-int	main()
+int main()
 {
-	char s1a[] = "This is OK for now";
-	int s1b = 'z';
-	printf("%s\n", strchr(s1a, s1b));
-	printf("%s", ft_strchr(s1a, s1b));
-	return(0);
+        const int size = 18;
+        char b1[0xF00];
+        char *r2 = ft_memset(b1, 'A', size);
+        r2 = ft_memset("", 'A', 0);
 }*/

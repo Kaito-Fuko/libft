@@ -1,18 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
+/*   ft_memchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/08 12:19:09 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/10 13:38:27 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/07 12:19:14 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 15:04:00 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "libft.h"
 
-void	ft_putchar_fd(char c, int fd)
+void	*ft_memchr(const void *s, int c, int n)
 {
-	write(fd, &c, 1);
+	unsigned char	c2;
+
+	c2 = c;
+	while (n > 0)
+	{
+		if (c2 == *(unsigned char *)s)
+			return ((unsigned char *)s);
+		s++;
+		n--;
+	}
+	return (0);
 }

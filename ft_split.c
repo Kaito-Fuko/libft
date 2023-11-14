@@ -6,13 +6,14 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 09:53:52 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 11:49:12 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/14 14:59:41 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stdlib.h>
 
-int	ft_strword(const char *str, char c)
+static int	ft_strword(const char *str, char c)
 {
 	int	i;
 
@@ -24,7 +25,7 @@ int	ft_strword(const char *str, char c)
 	return (i);
 }
 
-int	ft_countword(const char *s, char c)
+static int	ft_countword(const char *s, char c)
 {
 	int	j;
 	int	count;
@@ -42,7 +43,7 @@ int	ft_countword(const char *s, char c)
 	return (count);
 }
 
-char	**ft_print(const char *s, char **str, char c)
+static char	**ft_print(const char *s, char **str, char c)
 {
 	int	i;
 	int	j;

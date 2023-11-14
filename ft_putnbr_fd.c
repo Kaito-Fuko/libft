@@ -1,19 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isalnum.c                                       :+:      :+:    :+:   */
+/*   ft_putnbr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/06 17:55:33 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 12:42:33 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/08 12:28:47 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 14:56:19 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isalnum(int c)
+#include "libft.h"
+#include <unistd.h>
+
+void	ft_putnbr_fd(int n, int fd)
 {
-	if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')
-		|| (c >= '0' && c <= '9'))
-		return (1);
-	return (0);
+	int	a;
+	int	b;
+
+	a = n % 10;
+	b = n / 10;
+	if (b)
+		ft_putnbr_fd(b, fd);
+	if (n < 0)
+	{
+		if (!b)
+			ft_putchar_fd('-', fd);
+		a = -a;
+	}
+	ft_putchar_fd((a + '0'), fd);
 }

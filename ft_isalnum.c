@@ -1,40 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_calloc.c                                        :+:      :+:    :+:   */
+/*   ft_isalnum.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/07 17:33:34 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 18:52:46 by jhatchi-         ###   ########.fr       */
+/*   Created: 2023/11/06 17:55:33 by jhatchi-          #+#    #+#             */
+/*   Updated: 2023/11/14 14:58:04 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
+#include "libft.h"
 
-void	*ft_calloc(size_t nmemb, size_t size)
+int	ft_isalnum(int c)
 {
-	size_t		i;
-	char		*str;
-
-	i = 0;
-	if (size == 0 || nmemb == 0)
-	{
-		str = malloc(1);
-		str[0] = '\0';
-		return (str);
-	}
-	else if (size > 65535 || nmemb > 65535 || nmemb * size > 65535)
-		return (NULL);
-	else
-		str = malloc(nmemb * size);
-	if (!str)
-		return (0);
-	while (size >= i)
-	{
-		str[i] = '\0';
-		i++;
-	}
-	str[i] = '\0';
-	return (str);
+	if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')
+		|| (c >= '0' && c <= '9'))
+		return (1);
+	return (0);
 }
