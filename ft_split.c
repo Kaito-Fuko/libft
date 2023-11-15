@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 09:53:52 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 14:59:41 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/15 17:15:22 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ char	**ft_split(const char *s, char c)
 			i += ft_strword(&s[i], c);
 		}
 		else
-		i++;
+			i++;
 	}
 	ft_print(s, str, c);
 	return ((char **)str);

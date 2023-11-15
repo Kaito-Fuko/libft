@@ -6,13 +6,13 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 13:52:56 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 16:59:43 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/15 17:41:06 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memset(void *s1, int c, int n)
+void	*ft_memset(void *s1, int c, size_t n)
 {
 	int		i;
 	char	c2;

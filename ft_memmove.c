@@ -6,15 +6,15 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/08 11:01:36 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 16:06:33 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/15 17:43:58 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memmove(void *dest, const void *src, int n)
+void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-	int			i;
+	size_t		i;
 	char		*d;
 	char		*s;
 

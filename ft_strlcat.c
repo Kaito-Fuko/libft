@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 13:57:49 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/15 12:12:08 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/15 17:03:48 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ size_t	ft_strlcat(char *dest, char *src, size_t size)
 	if (size == 0 && dest == NULL)
 		return (0);
 	str_len = ft_strlen(dest);
+	if (size < str_len)
+		return (size + ft_strlen(src));
 	i = 0;
 	while ((i + str_len + 1) < size && src[i])
 	{
@@ -27,10 +29,7 @@ size_t	ft_strlcat(char *dest, char *src, size_t size)
 		i++;
 	}
 	dest[str_len + i] = '\0';
-	if (size < str_len)
-		return (size + ft_strlen(src));
-	else
-		return (str_len + ft_strlen(src));
+	return (str_len + ft_strlen(src));
 }
 /*
 int	main()

@@ -6,13 +6,13 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 14:34:40 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 14:57:57 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/15 17:38:29 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_bzero(void *s, int n)
+void	ft_bzero(void *s, size_t n)
 {
 	while (n > 0)
 	{
