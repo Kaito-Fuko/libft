@@ -6,16 +6,16 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 13:57:49 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 16:11:15 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/15 12:12:08 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-unsigned int	ft_strlcat(char *dest, char *src, unsigned int size)
+size_t	ft_strlcat(char *dest, char *src, size_t size)
 {
-	unsigned int	i;
-	unsigned int	str_len;
+	size_t	i;
+	size_t	str_len;
 
 	if (size == 0 && dest == NULL)
 		return (0);
