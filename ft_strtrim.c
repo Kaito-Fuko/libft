@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/08 14:02:02 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 18:35:59 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 11:15:27 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 
 	i = 0;
 	l = 0;
+	if (!s1 || !set)
+		return (0);
 	j = ft_strlen(s1);
 	while (ft_cmp(s1[i], set) == 1)
 		i++;
@@ -47,9 +49,7 @@ char	*ft_strtrim(char const *s1, char const *set)
 	if (!str)
 		return (0);
 	while (i < j)
-	{
 		str[l++] = s1[i++];
-	}
 	str[l] = '\0';
 	return (str);
 }

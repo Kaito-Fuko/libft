@@ -36,5 +36,5 @@ re : fclean all
 .PHONY : all clean fclean re
 
 # so:	
-# 	$(CC) -nostartfiles -fPIC $(CFLAGS) $(SRC)
-# 	gcc -nostartfiles -shared -o libft.so $(OFiles)
+# 	$(CC) -nostartfiles -fPIC $(CFLAGS) $(SRC) $(OFilesBonus)
+# 	gcc -nostartfiles -shared -o libft.so $(OFiles) $(OFilesBonus)

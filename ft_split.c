@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 09:53:52 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/15 17:15:22 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 12:32:57 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ static char	**ft_print(const char *s, char **str, char c)
 		}
 		i++;
 	}
+	str[ft_countword(s, c)] = NULL;
 	return (str);
 }
 
@@ -73,11 +74,11 @@ char	**ft_split(const char *s, char c)
 	char	**str;
 
 	l = 0;
-	i = ft_countword(s, c);
-	str = (char **) malloc((i + 1) * sizeof(char *));
+	if (!s)
+		return (0);
+	str = (char **) malloc((ft_countword(s, c) + 1) * sizeof(char *));
 	if (!str)
 		return (NULL);
-	str[i] = NULL;
 	i = 0;
 	while (s[i])
 	{

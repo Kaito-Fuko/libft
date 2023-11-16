@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/08 11:50:30 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/14 12:57:41 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 10:58:25 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 	unsigned int	j;
 	char			*str;
 
+	if (!s)
+		return (0);
 	if (start > ft_strlen(s))
 		len = 0;
 	else if (len > ft_strlen(&s[start]))

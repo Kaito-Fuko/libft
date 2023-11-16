@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 15:41:02 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/15 17:42:53 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 12:40:28 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	ft_strncmp(char *s1, char *s2, size_t n)
 {
-	unsigned int	i;
-	unsigned int	diff;
+	size_t	i;
+	size_t	diff;
 
 	i = 0;
 	if (n == 0)

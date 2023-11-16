@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 15:31:46 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/15 14:29:48 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 11:32:21 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	char	*str;
 
 	i = 0;
+	if (!s)
+		return (0);
 	str = (char *) malloc((ft_strlen(s) + 1) * sizeof(char));
 	if (!str)
 		return (NULL);

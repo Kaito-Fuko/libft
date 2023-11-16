@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/08 12:36:07 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/13 18:50:27 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 11:08:32 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,16 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	int		j;
 	char	*str;
 
-	i = 0;
 	j = 0;
+	if (!s1 || !s2)
+		return (0);
 	str = (char *)malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
 	if (!str)
 		return (0);
-	while (s1[i])
+	while (s1[j])
 	{
-		str[j] = s1[i];
+		str[j] = s1[j];
 		j++;
-		i++;
 	}
 	i = 0;
 	while (s2[i])
