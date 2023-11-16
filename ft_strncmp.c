@@ -6,13 +6,13 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 15:41:02 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/16 12:40:28 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 15:03:50 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_strncmp(char *s1, char *s2, size_t n)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
 	size_t	diff;

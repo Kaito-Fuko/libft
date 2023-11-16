@@ -6,13 +6,13 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 13:57:49 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/15 17:03:48 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 15:02:30 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlcat(char *dest, char *src, size_t size)
+size_t	ft_strlcat(char *dest, const char *src, size_t size)
 {
 	size_t	i;
 	size_t	str_len;
