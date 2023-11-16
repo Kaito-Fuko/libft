@@ -6,7 +6,7 @@
 /*   By: jhatchi- <jhatchi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/15 12:10:30 by jhatchi-          #+#    #+#             */
-/*   Updated: 2023/11/15 12:30:54 by jhatchi-         ###   ########.fr       */
+/*   Updated: 2023/11/16 15:26:55 by jhatchi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,6 @@
 
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
+	new->next = *lst;
 	*lst = new;
 }
