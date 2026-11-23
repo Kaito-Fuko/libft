@@ -6,17 +6,17 @@
 /*   By: kaito <kaito@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/07 12:29:44 by jhatchi-          #+#    #+#             */
-/*   Updated: 2024/12/05 15:22:22 by kaito            ###   ########.fr       */
+/*   Updated: 2026/11/23 16:17:09 by kaito            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h"
+#include "../includes/get_next_line_bonus.h"
 
 char	*ft_free(char *stock, char *buffer)
 {
 	char	*temp;
 
-	temp = ft_strjoin(stock, buffer);
+	temp = ft_strjoin_bonus(stock, buffer);
 	free(stock);
 	return (temp);
 }
@@ -54,7 +54,7 @@ char	*ft_supr_before_n(char *stock)
 		i++;
 	if (stock[i] != '\0')
 		i++;
-	temp = malloc((ft_strlen(stock) - i) * 1 + 1);
+	temp = malloc((ft_strlen_bonus(stock) - i) * 1 + 1);
 	if (!temp)
 		return (NULL);
 	t = 0;
@@ -104,7 +104,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE < 0 || read(fd, 0, 0) < 0)
 		return (NULL);
 	if (!stock[fd])
-		stock[fd] = ft_calloc(1, 1);
+		stock[fd] = ft_calloc_bonus(1, 1);
 	stock[fd] = ft_setline(fd, stock[fd]);
 	line = ft_supr_after_n(stock[fd]);
 	stock[fd] = ft_supr_before_n(stock[fd]);

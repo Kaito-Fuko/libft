@@ -6,13 +6,13 @@
 /*   By: kaito <kaito@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/05 14:08:42 by jhatchi-          #+#    #+#             */
-/*   Updated: 2024/12/05 15:21:03 by kaito            ###   ########.fr       */
+/*   Updated: 2026/11/23 16:17:41 by kaito            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h"
+#include "../includes/get_next_line_bonus.h"
 
-size_t	ft_strlen(const char *str)
+size_t	ft_strlen_bonus(const char *str)
 {
 	int	i;
 
@@ -34,7 +34,7 @@ int	ft_strchr_bonus(const char *src)
 	return (2);
 }
 
-void	*ft_calloc(unsigned long long int nmemb, unsigned long long int size)
+void	*ft_calloc_bonus(unsigned long long int nmemb, unsigned long long int size)
 {
 	unsigned long long int		i;
 	char						*str;
@@ -58,7 +58,7 @@ void	*ft_calloc(unsigned long long int nmemb, unsigned long long int size)
 	return (str);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin_bonus(char const *s1, char const *s2)
 {
 	int		i;
 	int		j;
@@ -67,7 +67,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	j = 0;
 	if (!s1 || !s2)
 		return (0);
-	str = (char *)malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
+	str = (char *)malloc((ft_strlen_bonus(s1) + ft_strlen_bonus(s2) + 1) * sizeof(char));
 	if (!str)
 		return (0);
 	while (s1[j])
